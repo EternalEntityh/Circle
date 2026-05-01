@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nombres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg:        #000000;
+      --surface:   #0d0d0d;
+      --border:    rgba(255,255,255,0.07);
+      --border-h:  rgba(255,255,255,0.25);
+      --text:      #ffffff;
+      --text-dim:  rgba(255,255,255,0.35);
+      --glow-sm:   0 0 6px rgba(255,255,255,0.25), 0 0 12px rgba(255,255,255,0.12);
+      --glow-md:   0 0 8px rgba(255,255,255,0.55), 0 0 20px rgba(255,255,255,0.30), 0 0 40px rgba(255,255,255,0.10);
+      --glow-lg:   0 0 10px rgba(255,255,255,0.75), 0 0 24px rgba(255,255,255,0.45), 0 0 50px rgba(255,255,255,0.18), 0 0 90px rgba(255,255,255,0.07);
+      --font:      'Syne', sans-serif;
+      --radius:    10px;
+      --ease:      0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(255,255,255,0.03) 0%, transparent 70%);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 24px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 40% 30% at 15% 20%, rgba(255,255,255,0.025) 0%, transparent 60%),
+        radial-gradient(ellipse 35% 25% at 85% 75%, rgba(255,255,255,0.020) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .top-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.4), transparent);
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 1s ease both;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: center;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: cardIn 0.6s ease forwards;
+      transition: border-color var(--ease), box-shadow var(--ease), transform var(--ease), background var(--ease);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 0%, rgba(255,255,255,0.06) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity var(--ease);
+      border-radius: inherit;
+    }
+
+    .card:hover {
+      border-color: var(--border-h);
+      background: #111111;
+      transform: translateY(-4px) scale(1.025);
+      box-shadow: var(--glow-md), 0 12px 32px rgba(0,0,0,0.6);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-shadow: var(--glow-sm);
+      transition: text-shadow var(--ease), letter-spacing var(--ease);
+      position: relative;
+      z-index: 1;
+    }
+
+    .card:hover .name {
+      text-shadow: var(--glow-lg);
+      letter-spacing: 0.12em;
+    }
+
+    .index {
+      display: block;
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      transition: color var(--ease);
+      position: relative;
+      z-index: 1;
+    }
+
+    .card:hover .index { color: rgba(255,255,255,0.5); }
+
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(1)  { animation-delay: 0.05s; }
+    .card:nth-child(2)  { animation-delay: 0.10s; }
+    .card:nth-child(3)  { animation-delay: 0.15s; }
+    .card:nth-child(4)  { animation-delay: 0.20s; }
+    .card:nth-child(5)  { animation-delay: 0.25s; }
+    .card:nth-child(6)  { animation-delay: 0.30s; }
+    .card:nth-child(7)  { animation-delay: 0.35s; }
+    .card:nth-child(8)  { animation-delay: 0.40s; }
+    .card:nth-child(9)  { animation-delay: 0.45s; }
+    .card:nth-child(10) { animation-delay: 0.50s; }
+    .card:nth-child(11) { animation-delay: 0.55s; }
+    .card:nth-child(12) { animation-delay: 0.60s; }
+    .card:nth-child(13) { animation-delay: 0.65s; }
+    .card:nth-child(14) { animation-delay: 0.70s; }
+    .card:nth-child(15) { animation-delay: 0.75s; }
+    .card:nth-child(16) { animation-delay: 0.80s; }
+    .card:nth-child(17) { animation-delay: 0.85s; }
+    .card:nth-child(18) { animation-delay: 0.90s; }
+    .card:nth-child(19) { animation-delay: 0.95s; }
+    .card:nth-child(20) { animation-delay: 1.00s; }
+    .card:nth-child(21) { animation-delay: 1.05s; }
+    .card:nth-child(22) { animation-delay: 1.10s; }
+    .card:nth-child(23) { animation-delay: 1.15s; }
+    .card:nth-child(24) { animation-delay: 1.20s; }
+    .card:nth-child(25) { animation-delay: 1.25s; }
+    .card:nth-child(26) { animation-delay: 1.30s; }
+    .card:nth-child(27) { animation-delay: 1.35s; }
+    .card:nth-child(28) { animation-delay: 1.40s; }
+    .card:nth-child(29) { animation-delay: 1.45s; }
+    .card:nth-child(30) { animation-delay: 1.50s; }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+      body  { padding: 40px 16px 60px; }
+    }
+
+    @media (min-width: 1200px) {
+      .grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-line" aria-hidden="true"></div>
+
+  <main class="grid">
+    <div class="card"><span class="index">01</span><span class="name">Abby</span></div>
+    <div class="card"><span class="index">02</span><span class="name">Amir</span></div>
+    <div class="card"><span class="index">03</span><span class="name">Benja</span></div>
+    <div class="card"><span class="index">04</span><span class="name">Bluck</span></div>
+    <div class="card"><span class="index">05</span><span class="name">Champs</span></div>
+    <div class="card"><span class="index">06</span><span class="name">Deyla</span></div>
+    <div class="card"><span class="index">07</span><span class="name">Doso</span></div>
+    <div class="card"><span class="index">08</span><span class="name">Elizabeth</span></div>
+    <div class="card"><span class="index">09</span><span class="name">Fade</span></div>
+    <div class="card"><span class="index">10</span><span class="name">Fallen</span></div>
+    <div class="card"><span class="index">11</span><span class="name">Gara</span></div>
+    <div class="card"><span class="index">12</span><span class="name">Haruka</span></div>
+    <div class="card"><span class="index">13</span><span class="name">Kassha</span></div>
+    <div class="card"><span class="index">14</span><span class="name">Katte</span></div>
+    <div class="card"><span class="index">15</span><span class="name">Lina</span></div>
+    <div class="card"><span class="index">16</span><span class="name">Loza</span></div>
+    <div class="card"><span class="index">17</span><span class="name">Luna</span></div>
+    <div class="card"><span class="index">18</span><span class="name">May</span></div>
+    <div class="card"><span class="index">19</span><span class="name">Marlow</span></div>
+    <div class="card"><span class="index">20</span><span class="name">Milenial</span></div>
+    <div class="card"><span class="index">21</span><span class="name">Nacho</span></div>
+    <div class="card"><span class="index">22</span><span class="name">Nickaso</span></div>
+    <div class="card"><span class="index">23</span><span class="name">Nina</span></div>
+    <div class="card"><span class="index">24</span><span class="name">Pepollo</span></div>
+    <div class="card"><span class="index">25</span><span class="name">Ryu</span></div>
+    <div class="card"><span class="index">26</span><span class="name">Scarlett</span></div>
+    <div class="card"><span class="index">27</span><span class="name">Strange</span></div>
+    <div class="card"><span class="index">28</span><span class="name">Vicky</span></div>
+    <div class="card"><span class="index">29</span><span class="name">Vxnity</span></div>
+    <div class="card"><span class="index">30</span><span class="name">Wizzy</span></div>
+  </main>
+
+</body>
+</html>
